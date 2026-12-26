@@ -1,0 +1,122 @@
+name: publish-docs-gh-pages
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-docs:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      # 1. Checkout doc branch
+      - name: Checkout current branch
+        uses: actions/checkout@v7
+        with:
+          path: nodejs-driver
+
+      # 2. Node.js (for JSDoc)
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # 3. Python + MkDocs + plugins
+      - name: Set up Python 3.15
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+
+      - name: Install MkDocs dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install \
+            mkdocs \
+            mkdocs-material \
+            mkdocs-awesome-pages-plugin \
+            mkdocs-macros-plugin \
+            mike
+
+      # 4. Build docs via build-doc.sh
+      - name: Build documentation
+        working-directory: nodejs-driver
+        run: |
+          chmod +x ./build-doc.sh
+          ./build-doc.sh
+
+      # 5. Checkout gh-pages branch
+      - name: Checkout GH pages branch
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      - name: Copy and version documentation
+        working-directory: gh-pages
+        run: |
+          # lookup current project version
+          release_version=$(node -p "require('../nodejs-driver/package.json').version" | cut -d- -f1)
+
+          # copy documentation web page folder
+          rm -rf "$release_version"
+          cp -r ../nodejs-driver/docs "$release_version"
+
+          # update latest symlink (-n replaces the link itself, not its target directory)
+          ln -sfn "$release_version" latest
+
+          # Serve files as-is (no Jekyll processing on GitHub Pages)
+          touch .nojekyll
+
+          # Record the version in versions.json, which drives the Material theme's version selector:
+          # the new version goes first and becomes the only one aliased "latest". The file is
+          # rewritten as JSON rather than edited line by line, so it stays valid whether it is
+          # missing, empty, or already lists this version.
+          python - "$release_version" <<'EOF'
+          import json, os, sys
+
+          version = sys.argv[1]
+          versions = []
+          if os.path.exists("versions.json") and os.path.getsize("versions.json") > 0:
+              with open("versions.json") as f:
+                  versions = json.load(f)
+          versions = [v for v in versions if v.get("version") != version]
+          for v in versions:
+              v["aliases"] = [a for a in v.get("aliases", []) if a != "latest"]
+          versions.insert(0, {"version": version, "title": version, "aliases": ["latest"]})
+          with open("versions.json", "w") as f:
+              json.dump(versions, f, indent=2)
+              f.write("\n")
+          EOF
+
+          # redirect the site root to the latest version
+          cat > index.html <<'EOF'
+          <!DOCTYPE html>
+          <html>
+            <head>
+              <meta charset="utf-8">
+              <title>Redirecting</title>
+              <noscript><meta http-equiv="refresh" content="0; url=latest/"></noscript>
+              <script>window.location.replace("latest/" + window.location.search + window.location.hash);</script>
+            </head>
+            <body>Redirecting to <a href="latest/">latest/</a>...</body>
+          </html>
+          EOF
+
+          echo "release_version=$release_version" >> "$GITHUB_ENV"
+
+      - name: Commit and push documentation
+        working-directory: gh-pages
+        run: |
+          git config user.email "gha@cassandra.apache.org"
+          git config user.name "GHA for Apache Cassandra Website"
+
+          git add .
+
+          if git diff --cached --quiet; then
+            echo "No changes to push to gh-pages"
+            exit 0
+          fi
+
+          git commit -m "Update generated docs for release ${release_version}"
+          git push origin gh-pages
