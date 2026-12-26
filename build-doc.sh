@@ -1,6 +1,6 @@
 set -e
 # Set up python environment
-#pyenv local 3.10.1
+# Requires Python 3.11+ (CI uses 3.15), e.g.: pyenv local 3.15
 #pip install mkdocs mkdocs-material mkdocs-awesome-pages-plugin mkdocs-macros-plugin mike
 
 # In some bash/zsh environments, the locale is not set correctly, which causes mkdocs to fail.

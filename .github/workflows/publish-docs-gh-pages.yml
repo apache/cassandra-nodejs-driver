@@ -12,21 +12,21 @@ jobs:
     steps:
       # 1. Checkout doc branch
       - name: Checkout current branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: nodejs-driver
 
-      # 2. Node.js 20 (for JSDoc)
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v4
+      # 2. Node.js (for JSDoc)
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
 
-      # 3. Python 3.10 + MkDocs + plugins
-      - name: Set up Python 3.10
-        uses: actions/setup-python@v5
+      # 3. Python + MkDocs + plugins
+      - name: Set up Python 3.15
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.10"
+          python-version: "3.15"
 
       - name: Install MkDocs dependencies
         run: |
@@ -47,7 +47,7 @@ jobs:
 
       # 5. Checkout gh-pages branch
       - name: Checkout GH pages branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: gh-pages
           path: gh-pages
@@ -55,38 +55,61 @@ jobs:
       - name: Copy and version documentation
         working-directory: gh-pages
         run: |
-          git config --global user.email "gha@cassandra.apache.org"
-          git config --global user.name "GHA for Apache Cassandra Website"
-
-          cd ../nodejs-driver
           # lookup current project version
-          release_version=$(node -p "require('./package.json').version" | cut -d- -f1)
-          # update links to contain version prefix
-          mike deploy --update-aliases $release_version
+          release_version=$(node -p "require('../nodejs-driver/package.json').version" | cut -d- -f1)
+
           # copy documentation web page folder
-          cd ../gh-pages
-          cp -r ../nodejs-driver/docs ./
-          rm -rf $release_version
-          mv docs $release_version
+          rm -rf "$release_version"
+          cp -r ../nodejs-driver/docs "$release_version"
 
-          # update latest symlink
-          rm latest
-          ln -s $release_version latest
+          # update latest symlink (-n replaces the link itself, not its target directory)
+          ln -sfn "$release_version" latest
 
-          # remove latest tag
-          sed -i 's/\"latest\"//g' versions.json
-          # remove already present line if exists
-          sed -i '/'"$release_version"'/d' versions.json
-          # insert new version at the beginning
-          sed -i '2s/^/  { "version": "'"$release_version"'", "title": "'"$release_version"'", "aliases": ["latest"] },\'$'\n/g' versions.json
+          # Serve files as-is (no Jekyll processing on GitHub Pages)
+          touch .nojekyll
+
+          # Record the version in versions.json, which drives the Material theme's version selector:
+          # the new version goes first and becomes the only one aliased "latest". The file is
+          # rewritten as JSON rather than edited line by line, so it stays valid whether it is
+          # missing, empty, or already lists this version.
+          python - "$release_version" <<'EOF'
+          import json, os, sys
+
+          version = sys.argv[1]
+          versions = []
+          if os.path.exists("versions.json") and os.path.getsize("versions.json") > 0:
+              with open("versions.json") as f:
+                  versions = json.load(f)
+          versions = [v for v in versions if v.get("version") != version]
+          for v in versions:
+              v["aliases"] = [a for a in v.get("aliases", []) if a != "latest"]
+          versions.insert(0, {"version": version, "title": version, "aliases": ["latest"]})
+          with open("versions.json", "w") as f:
+              json.dump(versions, f, indent=2)
+              f.write("\n")
+          EOF
+
+          # redirect the site root to the latest version
+          cat > index.html <<'EOF'
+          <!DOCTYPE html>
+          <html>
+            <head>
+              <meta charset="utf-8">
+              <title>Redirecting</title>
+              <noscript><meta http-equiv="refresh" content="0; url=latest/"></noscript>
+              <script>window.location.replace("latest/" + window.location.search + window.location.hash);</script>
+            </head>
+            <body>Redirecting to <a href="latest/">latest/</a>...</body>
+          </html>
+          EOF
 
           echo "release_version=$release_version" >> "$GITHUB_ENV"
 
       - name: Commit and push documentation
         working-directory: gh-pages
         run: |
-          git config --global user.email "gha@cassandra.apache.org"
-          git config --global user.name "GHA for Apache Cassandra Website"
+          git config user.email "gha@cassandra.apache.org"
+          git config user.name "GHA for Apache Cassandra Website"
 
           git add .
 
