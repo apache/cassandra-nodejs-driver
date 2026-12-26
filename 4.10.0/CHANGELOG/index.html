@@ -1,0 +1,5743 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Node.js Driver for Apache Cassandra® Documentation">
+      
+      
+      
+        <link rel="canonical" href="https://apache.github.io/cassandra-nodejs-driver/CHANGELOG/">
+      
+      
+        <link rel="prev" href="../api/">
+      
+      
+        <link rel="next" href="../CONTRIBUTING/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Changelog - Node.js Driver for Apache Cassandra</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4100" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Node.js Driver for Apache Cassandra" class="md-header__button md-logo" aria-label="Node.js Driver for Apache Cassandra" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Node.js Driver for Apache Cassandra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Changelog
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/apache/cassandra-nodejs-driver" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    apache/cassandra-nodejs-driver
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../features/" class="md-tabs__link">
+          
+  
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../coding-rules/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Coding Rules
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../upgrade-guide/" class="md-tabs__link">
+          
+  
+  
+  Upgrade Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API References
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../CONTRIBUTING/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contribute
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Node.js Driver for Apache Cassandra" class="md-nav__button md-logo" aria-label="Node.js Driver for Apache Cassandra" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Node.js Driver for Apache Cassandra
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/apache/cassandra-nodejs-driver" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    apache/cassandra-nodejs-driver
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/address-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Address Resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/batch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Batch Statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/cloud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/concurrent-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrent Execution API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/connection-pooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connection Pooling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CQL Data Types
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CQL Data Types
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/datatypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/datatypes/collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/datatypes/datetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Date and Time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/datatypes/nulls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Null and Unset Values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/datatypes/numerical/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerical Values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/datatypes/tuples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/datatypes/udts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-defined Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/datatypes/uuids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UUIDs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/execution-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/geotypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geospatial Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/graph-support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_13" id="__nav_3_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mapper
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mapper
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/mapper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/mapper/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/mapper/defining-mappings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defining Mappings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/mapper/queries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/mapper/limitations-and-faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Limitations and FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/native-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/paging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/parameterized-queries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameterized Queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/promise-callback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Promise and Callback API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/query-timestamps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query Timestamps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/query-warnings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query Warnings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/speculative-executions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Executions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/tls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TLS/SSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/tuning-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../features/udfs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User-defined Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coding-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrade Guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Upgrade Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrade-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrade-guide/upgrade-from-dse-driver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading from the DSE Driver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#4100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.10.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#490" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.9.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#480" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.8.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#472" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#471" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#470" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#464" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.4
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6.4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#463" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6.3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#462" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#461" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#460" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#452" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.5.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#451" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.5.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#450" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.5.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#440" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.4.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#431" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#430" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#420" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.1.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#400" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.0.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.0.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#360" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.6.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#350" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.5.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#341" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.4.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#340" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.4.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#330" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#322" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#321" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#320" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notable-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#316" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.6
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#315" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.5
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.5">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#314" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.4
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#313" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#312" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#311" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#310" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notable-changes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#302" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.0.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.0.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#301" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.0.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.0.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#300" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.0.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.0.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notable-changes_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#300-rc1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.0.0-rc1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.0.0-rc1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notable-changes_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#300-beta1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.0.0-beta1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.0.0-beta1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notable-changes_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#222" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#221" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#220" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notable-changes_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_38" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#220-rc1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.0-rc1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.0-rc1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notable-changes_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#4100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.10.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#490" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.9.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#480" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.8.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#472" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#471" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#470" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#464" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.4
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6.4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#463" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6.3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#462" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#461" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#460" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#452" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.5.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#451" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.5.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#450" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.5.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#440" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.4.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#431" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#430" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#420" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.1.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#400" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.0.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.0.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#360" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.6.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#350" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.5.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#341" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.4.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#340" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.4.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#330" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#322" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#321" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#320" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notable-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#316" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.6
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#315" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.5
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.5">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#314" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.4
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#313" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#312" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#311" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#310" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notable-changes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#302" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.0.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.0.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#301" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.0.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.0.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#300" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.0.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.0.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notable-changes_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#300-rc1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.0.0-rc1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.0.0-rc1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notable-changes_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#300-beta1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.0.0-beta1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.0.0-beta1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notable-changes_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#222" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#221" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#220" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notable-changes_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_38" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#220-rc1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.0-rc1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.0-rc1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notable-changes_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notable Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="changelog-datastax-nodejs-driver">ChangeLog - DataStax Node.js Driver<a class="headerlink" href="#changelog-datastax-nodejs-driver" title="Permanent link">&para;</a></h1>
+<h2 id="4100">4.10.0<a class="headerlink" href="#4100" title="Permanent link">&para;</a></h2>
+<p>2026-08-12</p>
+<h3 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[PR #470] - Bump adm-zip from 0.5.10 to 0.6.0</li>
+<li>[CASSNODEJS-12] - Deno and Bun support</li>
+<li>[CASSNODEJS-11] - Move @types/node to devDependencies</li>
+<li>[PR #457] - Bump minimatch from 3.1.2 to 3.1.5</li>
+</ul>
+<h2 id="490">4.9.0<a class="headerlink" href="#490" title="Permanent link">&para;</a></h2>
+<p>2026-04-23</p>
+<p>This release marks the first release of the driver under the Apache Software<br />
+Foundation, following its donation from DataStax. </p>
+<h3 id="features_1">Features<a class="headerlink" href="#features_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-692] - Add Node.js v24 support</li>
+<li>[CASSNODEJS-2] - Update CONTRIBUTING.md after ASF donation, drop Node.js 18 support</li>
+<li>[CASSNODEJS-4] - Update DRIVER_NAME after donation to ASF</li>
+<li>[CASSNODEJS-3] - Public CI after Donation</li>
+</ul>
+<h3 id="bug-fixes">Bug fixes<a class="headerlink" href="#bug-fixes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[PR #432]  - Fix retry on socket error</li>
+<li>[NODEJS-693] - Remove broken jsdoc from 4.8.0</li>
+<li>[NODEJS-691] - Fix generated timestamp on retry</li>
+</ul>
+<h2 id="480">4.8.0<a class="headerlink" href="#480" title="Permanent link">&para;</a></h2>
+<p>2025-02-20</p>
+<h3 id="features_2">Features<a class="headerlink" href="#features_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-666] - Extend driver vector support to arbitrary subtypes and fix handling of variable length types (OSS C* 5.0)</li>
+<li>[NODEJS-671] - Remove @types/long dependency</li>
+<li>[NODEJS-674] - Add support for Cassandra 4.1.x and 5.0 releases to CI</li>
+<li>[NODEJS-677] - Add support for DSE 6.9.x and HCD releases to CI</li>
+<li>[NODEJS-678] - Add node.js 22.x to CI</li>
+<li>[NODEJS-682] - Replace deprecated usages of <code>util.isDate</code> &amp; <code>util.isString</code></li>
+</ul>
+<h2 id="472">4.7.2<a class="headerlink" href="#472" title="Permanent link">&para;</a></h2>
+<p>2023-09-21</p>
+<h3 id="bug-fixes_1">Bug fixes<a class="headerlink" href="#bug-fixes_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-665] - Driver does not work for versions &lt;16.9.0</li>
+</ul>
+<h2 id="471">4.7.1<a class="headerlink" href="#471" title="Permanent link">&para;</a></h2>
+<p>2023-09-18</p>
+<p>This release contains only documentation updates; the code is unchanged from version 4.7.0.</p>
+<h3 id="bug-fixes_2">Bug fixes<a class="headerlink" href="#bug-fixes_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-664] - Fix documentation erroneously left out of 4.7.0</li>
+</ul>
+<h2 id="470">4.7.0<a class="headerlink" href="#470" title="Permanent link">&para;</a></h2>
+<p>2023-09-14</p>
+<h3 id="features_3">Features<a class="headerlink" href="#features_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-653] - Update supported platforms to reflect more modern versions of node.js</li>
+<li>[NODEJS-655] - Support vector type</li>
+<li>[NODEJS-659] - Update dependencies in package.json to address CVEs</li>
+</ul>
+<h3 id="bug-fixes_3">Bug fixes<a class="headerlink" href="#bug-fixes_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[PR #391] - Escape column names with quotes (emr)</li>
+</ul>
+<h2 id="464">4.6.4<a class="headerlink" href="#464" title="Permanent link">&para;</a></h2>
+<p>2022-07-11</p>
+<h3 id="bug-fixes_4">Bug fixes<a class="headerlink" href="#bug-fixes_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-633] - Mapper error: TypeError: Cannot read property 'executor' of null</li>
+<li>[NODEJS-645] - Travis builds are failing due to TypeScript errors</li>
+<li>[NODEJS-646] - Unable to add address for initially unresolved host</li>
+<li>[NODEJS-647] - Log negotiated SSL/TLS versions when using encrypted connections</li>
+</ul>
+<h2 id="463">4.6.3<a class="headerlink" href="#463" title="Permanent link">&para;</a></h2>
+<p>2021-05-18</p>
+<h3 id="bug-fixes_5">Bug fixes<a class="headerlink" href="#bug-fixes_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-632] - Re-resolve contact points on reconnect when all nodes are unavailable</li>
+<li>[NODEJS-634] - Downgrade protocol versions when encountering versions beyond what we support</li>
+</ul>
+<h2 id="462">4.6.2<a class="headerlink" href="#462" title="Permanent link">&para;</a></h2>
+<p>2021-03-30</p>
+<h3 id="bug-fixes_6">Bug fixes<a class="headerlink" href="#bug-fixes_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-630] - upgraded vulnerable version of adm-zip dependency</li>
+</ul>
+<h2 id="461">4.6.1<a class="headerlink" href="#461" title="Permanent link">&para;</a></h2>
+<p>2020-11-25</p>
+<h3 id="bug-fixes_7">Bug fixes<a class="headerlink" href="#bug-fixes_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-622] - Mapper: Batching with custom mapping does not work</li>
+</ul>
+<h2 id="460">4.6.0<a class="headerlink" href="#460" title="Permanent link">&para;</a></h2>
+<p>2020-08-11</p>
+<h3 id="features_4">Features<a class="headerlink" href="#features_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-587] - Mapper: Add ability to provide a encoding/decoding functions to ModelOptions.columns</li>
+<li>[NODEJS-607] - Mapper: Add clear error messages when the model can not be found</li>
+<li>[NODEJS-611] - Use "allow list" terminology instead of whitelist</li>
+</ul>
+<h3 id="bug-fixes_8">Bug fixes<a class="headerlink" href="#bug-fixes_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-609] - NodeJS driver doesn't support transitional authentication</li>
+<li>[NODEJS-610] - TypeScript error on Type 'ResultSet' must have a '<a href="">Symbol.asyncIterator</a>' method that returns an
+ async iterator.</li>
+</ul>
+<h2 id="452">4.5.2<a class="headerlink" href="#452" title="Permanent link">&para;</a></h2>
+<p>2020-05-07</p>
+<h3 id="bug-fixes_9">Bug fixes<a class="headerlink" href="#bug-fixes_9" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-606] - Graph: Direction serializer does not serialize direction elements</li>
+</ul>
+<h2 id="451">4.5.1<a class="headerlink" href="#451" title="Permanent link">&para;</a></h2>
+<p>2020-04-14</p>
+<h3 id="bug-fixes_10">Bug fixes<a class="headerlink" href="#bug-fixes_10" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-605] - Graph: TSerializer does not deserialize T elements correctly</li>
+</ul>
+<h2 id="450">4.5.0<a class="headerlink" href="#450" title="Permanent link">&para;</a></h2>
+<p>2020-03-26</p>
+<h3 id="features_5">Features<a class="headerlink" href="#features_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-489] - Initial DS Graph 6.8 Support</li>
+<li>[NODEJS-482] - Remove unnecessary allocations during GraphExecutionOptions creation</li>
+<li>[NODEJS-564] - Include available dcs in all localDataCenter errors</li>
+<li>[NODEJS-571] - Astra: Validate server certificate CN against the proxy host name</li>
+<li>[NODEJS-573] - Expose a method to build the default load balancing policy with the data center name</li>
+</ul>
+<h3 id="bug-fixes_11">Bug fixes<a class="headerlink" href="#bug-fixes_11" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-594] - Cloud support uses fs.promises which is marked as experimental in Node.js</li>
+</ul>
+<h2 id="440">4.4.0<a class="headerlink" href="#440" title="Permanent link">&para;</a></h2>
+<p>2020-01-15</p>
+<h3 id="features_6">Features<a class="headerlink" href="#features_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-549] - Unified driver: merge core and DSE drivers into a single package </li>
+<li>[NODEJS-574] - Refactor Driver Internals: modernize codebase and use async functions internally</li>
+<li>[NODEJS-563] - Support paging with async iterator</li>
+<li>[NODEJS-585] - Implement TCP flow control</li>
+<li>[NODEJS-516] - Drop support for Node.js 4 and 6 runtime</li>
+</ul>
+<h3 id="bug-fixes_12">Bug fixes<a class="headerlink" href="#bug-fixes_12" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-583] - Default load balancing policy local hosts cache might exclude hosts that were down</li>
+<li>[NODEJS-584] - Exclude down hosts when preparing on all hosts</li>
+<li>[NODEJS-586] - Encode Date as BigInt when useBigIntAsLong is true</li>
+</ul>
+<h2 id="431">4.3.1<a class="headerlink" href="#431" title="Permanent link">&para;</a></h2>
+<p>2019-11-06</p>
+<h3 id="bug-fixes_13">Bug fixes<a class="headerlink" href="#bug-fixes_13" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-541] - Deprecated IdempotencyAwareRetryPolicy checks for options resulting in error</li>
+<li>[NODEJS-572] - TypeScript: ExecutionProfile parameters should be marked as optional</li>
+<li>[NODEJS-576] - MutableLong multiplication can cause infinite recursion</li>
+</ul>
+<h2 id="430">4.3.0<a class="headerlink" href="#430" title="Permanent link">&para;</a></h2>
+<p>2019-10-21</p>
+<h3 id="features_7">Features<a class="headerlink" href="#features_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-503] - DataStax Astra Support</li>
+<li>[NODEJS-562] - TypeScript: Add generics to Mapper</li>
+</ul>
+<h3 id="bug-fixes_14">Bug fixes<a class="headerlink" href="#bug-fixes_14" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-556] - TypeScript: Client.stream typedef has incorrect return type</li>
+<li>[NODEJS-557] - TypeScript: DataCollection speculateRetry should be speculativeRetry</li>
+<li>[NODEJS-559] - TypeScript: DataCollection object|map types</li>
+<li>[NODEJS-561] - TypeScript: Missing credentials in ClientOptions</li>
+</ul>
+<h2 id="420">4.2.0<a class="headerlink" href="#420" title="Permanent link">&para;</a></h2>
+<p>2019-09-23</p>
+<h3 id="features_8">Features<a class="headerlink" href="#features_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-464] - Include TypeScript declaration files on the package</li>
+<li>[NODEJS-512] - Mapper: support selecting the table or view using clustering keys from "order by"</li>
+<li>[NODEJS-514] - Support string input for all numeric types</li>
+<li>[NODEJS-515] - Mapper: support static column updates with only the partition key</li>
+<li>[NODEJS-545] - Introduce 'credentials' client option</li>
+</ul>
+<h3 id="bug-fixes_15">Bug fixes<a class="headerlink" href="#bug-fixes_15" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-509] - Mapper: batch items promise usage can lead to unhandled rejections</li>
+<li>[NODEJS-524] - "RangeError: Index out of range" when fetching tuples</li>
+<li>[NODEJS-527] - Mapper: select query cache key uses order by portion incorrectly</li>
+<li>[NODEJS-529] - Tuple constructor incorrectly handles single element values</li>
+<li>[NODEJS-538] - Mapper query generation error: USING clause is misplaced</li>
+<li>[NODEJS-546] - Mapper result throws when inspected and result is not ROWS</li>
+</ul>
+<h2 id="410">4.1.0<a class="headerlink" href="#410" title="Permanent link">&para;</a></h2>
+<p>2019-04-25</p>
+<h3 id="features_9">Features<a class="headerlink" href="#features_9" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-180] - Expose API for parallel execution</li>
+<li>[NODEJS-100] - Provide a way to stream data in</li>
+<li>[NODEJS-491] - Send driver name and driver version in the STARTUP message</li>
+<li>[NODEJS-497] - Add jitter to ExponentialReconnectionPolicy</li>
+<li>[NODEJS-500] - ControlConnection init: Defer host map creation until system tables have been queried</li>
+<li>[NODEJS-501] - Include host_id in host metadata</li>
+</ul>
+<h3 id="bug-fixes_16">Bug fixes<a class="headerlink" href="#bug-fixes_16" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-475] - Buffer out of bounds error when reading empty byte buffers</li>
+<li>[NODEJS-477] - Logged message when preparing times out does not contain host address</li>
+<li>[NODEJS-492] - RequestLogger: Object parameter is not stringified before using substr</li>
+<li>[NODEJS-506] - ControlConnection queries during shutdown can leave active handles</li>
+</ul>
+<h2 id="400">4.0.0<a class="headerlink" href="#400" title="Permanent link">&para;</a></h2>
+<p>2018-12-17</p>
+<h3 id="features_10">Features<a class="headerlink" href="#features_10" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-144] - Object Mapper</li>
+<li>[NODEJS-104] - Randomize contact points to prevent hotspots</li>
+<li>[NODEJS-192] - Allow raw bytes to be input for all types</li>
+<li>[NODEJS-220] - Slow Query Logger</li>
+<li>[NODEJS-300] - Expose metrics API</li>
+<li>[NODEJS-331] - Bypass retry logic when query is marked as non-idempotent</li>
+<li>[NODEJS-345] - Expose Metadata.checkSchemaAgreement() and ExecutionInfo.isSchemaInAgreement()</li>
+<li>[NODEJS-366] - Latency tracker interface</li>
+<li>[NODEJS-379] - DCAwareRoundRobinPolicy: Throw when local datacenter is not specified</li>
+<li>[NODEJS-387] - Expose optional callbacks in TimeUuid.now() and TimeUuid.fromDate() as an async overload</li>
+<li>[NODEJS-449] - Support new JavaScript primitive type bigint</li>
+<li>[NODEJS-450] - Introduce a wrapper around QueryOptions</li>
+<li>[NODEJS-485] - Remove usedHostsPerRemoteDc from DCAwareRoundRobinPolicy</li>
+<li>[NODEJS-462] - Remove the experimental flag to the Execution Profiles</li>
+</ul>
+<h3 id="bug-fixes_17">Bug fixes<a class="headerlink" href="#bug-fixes_17" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-473] - Zero-length map values: Fix RangeError on empty buffer in Encoder</li>
+</ul>
+<h2 id="360">3.6.0<a class="headerlink" href="#360" title="Permanent link">&para;</a></h2>
+<p>2018-12-04</p>
+<h3 id="features_11">Features<a class="headerlink" href="#features_11" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-442] - Parse Virtual Keyspace Metadata</li>
+<li>[NODEJS-443] - Provide a means of sending query to a specific node to facilitate virtual table queries</li>
+<li>[NODEJS-459] - Support for Virtual Tables/System views</li>
+<li>[NODEJS-487] - Deprecate DCAwareRoundRobinPolicy parameter for inter-DC failover</li>
+</ul>
+<h3 id="bug-fixes_18">Bug fixes<a class="headerlink" href="#bug-fixes_18" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-465] - Table metadata fetch fails when using ES2015 Set and C* 3.0+</li>
+<li>[NODEJS-472] - Connections attempts are made when a new node is bootstrapped even if its marked as "ignored"</li>
+<li>[NODEJS-474] - Retry on current host should be made on a different connection</li>
+</ul>
+<h2 id="350">3.5.0<a class="headerlink" href="#350" title="Permanent link">&para;</a></h2>
+<p>2018-04-17</p>
+<h3 id="features_12">Features<a class="headerlink" href="#features_12" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-407] - Add NO_COMPACT option</li>
+<li>[NODEJS-426] - Log driver version on Client.connect</li>
+<li>[NODEJS-431] - Consider using OPTIONS for heartbeats instead of 'select key from system.local'</li>
+</ul>
+<h3 id="bug-fixes_19">Bug fixes<a class="headerlink" href="#bug-fixes_19" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-412] - Methods to retrieve schema metadata should reject promise when not connected</li>
+<li>[NODEJS-418] - Add jsdoc for each response error code</li>
+<li>[NODEJS-428] - Connection associated with reconnect is not fully closed when STARTUP times out on node that is unresponsive</li>
+<li>
+<h1 id="271-use-all-columns-from-peers-in-controlconnection">271 - Use all columns from peers in ControlConnection<a class="headerlink" href="#271-use-all-columns-from-peers-in-controlconnection" title="Permanent link">&para;</a></h1>
+</li>
+<li>
+<h1 id="276-remove-buffers-noassert-argument">276 - Remove buffers <code>noAssert</code> argument<a class="headerlink" href="#276-remove-buffers-noassert-argument" title="Permanent link">&para;</a></h1>
+</li>
+</ul>
+<h2 id="341">3.4.1<a class="headerlink" href="#341" title="Permanent link">&para;</a></h2>
+<p>2018-02-20</p>
+<h3 id="bug-fixes_20">Bug Fixes<a class="headerlink" href="#bug-fixes_20" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-429] - Additional validation needed in Encoder.setRoutingKeyFromUser to ensure provided routing key is valid</li>
+<li>[NODEJS-430] - Unexpected error when query execution doesn't include parameters which are part of the partition key</li>
+</ul>
+<h2 id="340">3.4.0<a class="headerlink" href="#340" title="Permanent link">&para;</a></h2>
+<p>2018-02-05</p>
+<h3 id="features_13">Features<a class="headerlink" href="#features_13" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-95] - Expose node token and range information</li>
+<li>[NODEJS-335] - Avoid using Object.defineProperty() for type representations</li>
+<li>[NODEJS-344] - Verbose logging on Connection overhead</li>
+<li>[NODEJS-363] - Drop support for Node.js v0.10 and v0.12</li>
+<li>[NODEJS-378] - DCAwareRoundRobinPolicy: Warn when the local datacenter is not specified</li>
+<li>[NODEJS-388] - Drop support for domains</li>
+<li>[NODEJS-400] - Modify the message for batch log write failures</li>
+<li>[NODEJS-402] - Batch: Use routing key from first statement</li>
+<li>[NODEJS-404] - Use pooling.warmup to true as default</li>
+<li>[NODEJS-405] - Use system.peers in protocol negotiation</li>
+<li>[NODEJS-406] - Use ES2015 - Modernize codebase</li>
+<li>[NODEJS-409] - alreadyExists error does not include keyspace and table attributes</li>
+<li>[NODEJS-417] - Handle network stream backpressure when writing and limit write queue</li>
+</ul>
+<h3 id="bug-fixes_21">Bug Fixes<a class="headerlink" href="#bug-fixes_21" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-390] - Buffer.from() fails in older versions of Node.js v4 (lower than v4.5)</li>
+<li>[NODEJS-403] - NoHostAvailableError does not call super DriverError constructor</li>
+<li>[NODEJS-415] - Incorrect Murmur3 hashing of tokens which byte length satisfy length &amp; 15 &gt;= 12</li>
+<li>[NODEJS-419] - Token to Replica map can omit replicas for vnodes</li>
+</ul>
+<h2 id="330">3.3.0<a class="headerlink" href="#330" title="Permanent link">&para;</a></h2>
+<p>2017-09-19</p>
+<h3 id="features_14">Features<a class="headerlink" href="#features_14" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-82] - Speculative query retries</li>
+<li>[NODEJS-287] - Provide metrics on the state of connections to Cassandra</li>
+<li>[NODEJS-308] - Add CDC to TableOptionsMetadata and TableOptions for Cassandra 3.8+</li>
+<li>[NODEJS-309] - Allow prepared statements to be prepared on all nodes</li>
+<li>[NODEJS-339] - Avoid using deprecated Buffer constructors</li>
+<li>[NODEJS-343] - Improve performance of Murmur 3 partitioner</li>
+<li>[NODEJS-359] - Add 'applied' to ResultSet, similar to java-drivers ResultSet.wasApplied()</li>
+<li>[NODEJS-375] - Expose optional callbacks Uuid.random() as async overload</li>
+<li>[NODEJS-376] - Stringify tokens once to simplify computations when building token map</li>
+</ul>
+<h3 id="bug-fixes_22">Bug Fixes<a class="headerlink" href="#bug-fixes_22" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-365] - Routing key component length is encoded as int16 instead of uint16</li>
+<li>[NODEJS-370] - Consistency of trace queries is not configurable</li>
+<li>[NODEJS-373] - Empty string in a map field returned as null on query</li>
+</ul>
+<h2 id="322">3.2.2<a class="headerlink" href="#322" title="Permanent link">&para;</a></h2>
+<p>2017-06-05</p>
+<h3 id="bug-fixes_23">Bug Fixes<a class="headerlink" href="#bug-fixes_23" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-346] - Shutdown doesn't work if error occurs after control connection initialization</li>
+<li>[NODEJS-347] - Metadata: Schema parser fails to handle index_options null values</li>
+<li>[NODEJS-355] - Domain without dots will not connect</li>
+<li>[NODEJS-358] - TokenAwarePolicy does not take statement keyspace into account</li>
+<li>[NODEJS-360] - ControlConnection: when any of the queries to refresh topology fail it will not attempt to reconnect</li>
+<li>[NODEJS-362] - Driver fails to encode Duration's with large values</li>
+</ul>
+<h2 id="321">3.2.1<a class="headerlink" href="#321" title="Permanent link">&para;</a></h2>
+<p>2017-04-24</p>
+<h3 id="features_15">Features<a class="headerlink" href="#features_15" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-332] - Support Duration Type</li>
+<li>[NODEJS-338] - Make protocol negotiation more resilient</li>
+</ul>
+<h2 id="320">3.2.0<a class="headerlink" href="#320" title="Permanent link">&para;</a></h2>
+<p>2017-01-17</p>
+<h3 id="notable-changes">Notable Changes<a class="headerlink" href="#notable-changes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Promise support (<a href="https://github.com/datastax/nodejs-driver/pull/194">#194</a>).</li>
+<li>Timestamp generation: client-side timestamps are generated and sent in the request by default when the 
+server supports it (<a href="https://github.com/datastax/nodejs-driver/pull/195">#195</a>).</li>
+<li>Added <code>isIdempotent</code> query option which is set to <code>false</code> by default: future versions of the driver will use this
+ value to consider whether an execution should be retried or directly rethrown to the consumer without using the retry
+ policy (<a href="https://github.com/datastax/nodejs-driver/pull/197">#197</a>).</li>
+</ul>
+<h3 id="features_16">Features<a class="headerlink" href="#features_16" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-322] - Timestamp Generator Support for providing Client Timestamps Improvement</li>
+<li>[NODEJS-189] - Support promises</li>
+<li>[NODEJS-230] - Expose ResultSet <code>@@iterator</code></li>
+<li>[NODEJS-325] - Add explicit idempotency setting in the query options</li>
+</ul>
+<h2 id="316">3.1.6<a class="headerlink" href="#316" title="Permanent link">&para;</a></h2>
+<p>2016-11-14</p>
+<h3 id="bug-fixes_24">Bug Fixes<a class="headerlink" href="#bug-fixes_24" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-294] - TokenAwarePolicy: Avoid yielding the primary replica first</li>
+</ul>
+<h2 id="315">3.1.5<a class="headerlink" href="#315" title="Permanent link">&para;</a></h2>
+<p>2016-10-07</p>
+<h3 id="bug-fixes_25">Bug Fixes<a class="headerlink" href="#bug-fixes_25" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-313] - Client-to-node encryption: mark request as written before invoking socket.write()</li>
+</ul>
+<h2 id="314">3.1.4<a class="headerlink" href="#314" title="Permanent link">&para;</a></h2>
+<p>2016-09-21</p>
+<h3 id="bug-fixes_26">Bug Fixes<a class="headerlink" href="#bug-fixes_26" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-310] - Reading streaming frames with flags can result in uncaught error</li>
+</ul>
+<h2 id="313">3.1.3<a class="headerlink" href="#313" title="Permanent link">&para;</a></h2>
+<p>2016-08-31</p>
+<h3 id="bug-fixes_27">Bug Fixes<a class="headerlink" href="#bug-fixes_27" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-303] - Protocol version downgrade fails on OSX and Windows.</li>
+</ul>
+<h2 id="312">3.1.2<a class="headerlink" href="#312" title="Permanent link">&para;</a></h2>
+<p>2016-08-30</p>
+<h3 id="bug-fixes_28">Bug Fixes<a class="headerlink" href="#bug-fixes_28" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-283] - Possible connection leak if pool is shutting down while core connections are being created.</li>
+<li>[NODEJS-288] - Callback never executed in error on subsequent Client.execute with Client configured with keyspace
+that doesn't exist.</li>
+<li>[NODEJS-293] - When client.connect() return error - client.shutdown() not work properly.</li>
+<li>[NODEJS-296] - Cannot read property 'consistency' of null, TypeError: Cannot read property 'consistency' of null</li>
+<li>[NODEJS-297] - DCAwareRoundRobinPolicy should make a local reference to host arrays</li>
+<li>[NODEJS-301] - 'Trying to access beyond buffer length' error if Warnings, Custom Payload, or Trace Id present in
+non-RESULT response Improvement</li>
+<li>[NODEJS-265] - Remove connection from host pool when closed by server side</li>
+</ul>
+<h2 id="311">3.1.1<a class="headerlink" href="#311" title="Permanent link">&para;</a></h2>
+<p>2016-06-30</p>
+<h3 id="bug-fixes_29">Bug Fixes<a class="headerlink" href="#bug-fixes_29" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-284] - Driver fails to resolve host names in the local hosts file</li>
+</ul>
+<h2 id="310">3.1.0<a class="headerlink" href="#310" title="Permanent link">&para;</a></h2>
+<p>2016-06-28</p>
+<h3 id="notable-changes_1">Notable Changes<a class="headerlink" href="#notable-changes_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Introduced experimental Execution Profiles API (<a href="https://github.com/datastax/nodejs-driver/pull/156">#156</a>)</li>
+<li>Removed dependency to <a href="https://github.com/caolan/async">async</a> package (
+<a href="https://github.com/datastax/nodejs-driver/pull/138">#138</a>).</li>
+<li>Enhanced retry policies: handle client timeouts, connection closed and other errors. New retry decision: try next
+host (<a href="https://github.com/datastax/nodejs-driver/pull/143">#143</a>).</li>
+</ul>
+<h3 id="features_17">Features<a class="headerlink" href="#features_17" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-261] - Execution profiles</li>
+<li>[NODEJS-105] - New Retry Policy Decision - try next host</li>
+<li>[NODEJS-106] - Don't mark host down while one connection is active</li>
+<li>[NODEJS-107] - Prevent duplicate metadata fetches from control connection and allow disabling schema metadata fetching</li>
+<li>[NODEJS-247] - Schedule idleTimeout before descheduling the previous</li>
+<li>[NODEJS-177] - Use A-record with multiple IPs for contact points</li>
+<li>[NODEJS-201] - Avoid dynamically copying query options properties into users query options</li>
+<li>[NODEJS-236] - Handle empty map values gracefully</li>
+<li>[NODEJS-240] - Replace async dependency</li>
+<li>[NODEJS-242] - Expose default policies and default options</li>
+<li>[NODEJS-248] - Optimize query plan hosts iteration</li>
+<li>[NODEJS-249] - Avoid using Object.defineProperty() in ResultSet constructor</li>
+<li>[NODEJS-251] - Expose onRequestError() method in the RetryPolicy prototype</li>
+</ul>
+<h3 id="bug-fixes_30">Bug Fixes<a class="headerlink" href="#bug-fixes_30" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-246] - InetAddress validation improperly flags IPv4-mapped IPv6</li>
+<li>[NODEJS-250] - Timeout duration reported in OperationTimedOutError does not consider statement-level options.</li>
+<li>[NODEJS-252] - Prepared statement metadata does not use logged keyspace</li>
+<li>[NODEJS-255] - InetAddress.toString() improperly truncates last group if preceding bytes are 0 for ipv6 addresses</li>
+<li>[NODEJS-257] - Connection wrongly parses IPv6 from Host address</li>
+<li>[NODEJS-273] - readTimeout set to 0 in queryOptions is not used.</li>
+</ul>
+<h2 id="302">3.0.2<a class="headerlink" href="#302" title="Permanent link">&para;</a></h2>
+<p>2016-04-05</p>
+<h3 id="features_18">Features<a class="headerlink" href="#features_18" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-228] - Allow setting read timeout at statement level</li>
+</ul>
+<h3 id="bug-fixes_31">Bug Fixes<a class="headerlink" href="#bug-fixes_31" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-159] - Metadata.getTokenToReplicaNetworkMapper does not account for multiple racks in a DC</li>
+<li>[NODEJS-235] - Decoding error can result in callback not executed</li>
+<li>[NODEJS-237] - Timeuuid generation sub-millisecond portion is not guaranteed to be increasing</li>
+<li>[NODEJS-238] - eachRow() retry attempts after read timeout don't execute rowCallback</li>
+</ul>
+<h2 id="301">3.0.1<a class="headerlink" href="#301" title="Permanent link">&para;</a></h2>
+<p>2016-02-08</p>
+<h3 id="features_19">Features<a class="headerlink" href="#features_19" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-211] - Pass the authenticator name from the server to the auth provider</li>
+</ul>
+<h3 id="bug-fixes_32">Bug Fixes<a class="headerlink" href="#bug-fixes_32" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-216] - Inet with alpha character is converting the character to 0</li>
+</ul>
+<h2 id="300">3.0.0<a class="headerlink" href="#300" title="Permanent link">&para;</a></h2>
+<p>2015-12-14</p>
+<h3 id="notable-changes_2">Notable Changes<a class="headerlink" href="#notable-changes_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Default consistency changed back to <code>LOCAL_ONE</code>.</li>
+</ul>
+<h3 id="features_20">Features<a class="headerlink" href="#features_20" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-155] - Schedule reconnections using Timers</li>
+<li>[NODEJS-195] - Expose encode()/decode() functions</li>
+<li>[NODEJS-204] - Change default consistency level to LOCAL_ONE</li>
+<li>[NODEJS-198] - Avoid using Function.prototype.bind() for common execution path</li>
+<li>[NODEJS-200] - Use Error.captureStackTrace() only when setting enabled</li>
+</ul>
+<h3 id="bug-fixes_33">Bug Fixes<a class="headerlink" href="#bug-fixes_33" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-193] - BigDecimal.fromString() should throw a TypeError if there is a conversion error</li>
+<li>[NODEJS-197] - Can't parse column type if it contains UDT that is a quoted identifier</li>
+<li>[NODEJS-202] - Support for "custom" types after CASSANDRA-10365</li>
+<li>[NODEJS-203] - RoundRobinPolicies: Missing return statement when calling callback</li>
+</ul>
+<h2 id="300-rc1">3.0.0-rc1<a class="headerlink" href="#300-rc1" title="Permanent link">&para;</a></h2>
+<p>2015-11-11</p>
+<h3 id="notable-changes_3">Notable Changes<a class="headerlink" href="#notable-changes_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Added support for Cassandra 3.0.0</li>
+<li><em>Breaking</em> Changed default consistency to <code>LOCAL QUORUM</code> <a href="https://github.com/datastax/nodejs-driver/pull/103">#103</a></li>
+<li><em>Breaking</em> <code>Aggregate#initCondition</code> now returns the string representation of the value
+<a href="https://github.com/datastax/nodejs-driver/pull/102">#102</a></li>
+<li>Manual paging via <code>ResultSet#nextPage()</code> and <code>Client#stream()</code> throttling
+<a href="https://github.com/datastax/nodejs-driver/pull/111">#111</a></li>
+</ul>
+<h3 id="features_21">Features<a class="headerlink" href="#features_21" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-186] - Update schema type representation to CQL</li>
+<li>[NODEJS-68] - Manual paging support via nextPage() and client.stream() throttling</li>
+<li>[NODEJS-130] - Add buffer for non-streaming rows messages</li>
+<li>[NODEJS-142] - Frame coalescing on connection</li>
+<li>[NODEJS-169] - Update async dependency</li>
+<li>[NODEJS-178] - Change default consistency level to LOCAL_QUORUM</li>
+<li>[NODEJS-181] - Update default behavior unbound values in prepared statements</li>
+</ul>
+<h3 id="bug-fixes_34">Bug Fixes<a class="headerlink" href="#bug-fixes_34" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-164] - Defunct connection is not properly removed from pool</li>
+<li>[NODEJS-190] - useUndefinedAsUnset should not apply to udt, tuple, set, list and map members.</li>
+</ul>
+<h2 id="300-beta1">3.0.0-beta1<a class="headerlink" href="#300-beta1" title="Permanent link">&para;</a></h2>
+<p>2015-10-19</p>
+<h3 id="notable-changes_4">Notable Changes<a class="headerlink" href="#notable-changes_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Added support for Cassandra 3.0-rc1</li>
+<li>New index metadata API <a href="https://github.com/datastax/nodejs-driver/pull/98">#98</a></li>
+</ul>
+<h3 id="features_22">Features<a class="headerlink" href="#features_22" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-163] - Process Modernized Schema Tables for C* 3.0</li>
+<li>[NODEJS-166] - Process Materialized View Metadata</li>
+<li>[NODEJS-170] - Process materialized view events</li>
+<li>[NODEJS-171] - Process changes in 'columns' table in C* 3.0-rc1+</li>
+<li>[NODEJS-172] - Process crc_check_chance column from 'tables' and 'views' metadata tables</li>
+<li>[NODEJS-182] - Add missing options to table / view metadata</li>
+<li>[NODEJS-183] - Add support for parsing Index metadata</li>
+</ul>
+<h3 id="bug-fixes_35">Bug Fixes<a class="headerlink" href="#bug-fixes_35" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-185] - Metadata fetch of table with ColumnToCollectionType fails</li>
+</ul>
+<h2 id="222">2.2.2<a class="headerlink" href="#222" title="Permanent link">&para;</a></h2>
+<p>2015-10-14</p>
+<h3 id="features_23">Features<a class="headerlink" href="#features_23" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-187] - Expose Metadata prototype to be available for <em>promisification</em></li>
+</ul>
+<h3 id="bug-fixes_36">Bug Fixes<a class="headerlink" href="#bug-fixes_36" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-160] - Error setting routing keys before query execution</li>
+<li>[NODEJS-175] - Select from table after a new field is added to a UDT can result in callback never fired</li>
+<li>[NODEJS-185] - Metadata fetch of table with ColumnToCollectionType fails</li>
+</ul>
+<h2 id="221">2.2.1<a class="headerlink" href="#221" title="Permanent link">&para;</a></h2>
+<p>2015-09-14</p>
+<h3 id="features_24">Features<a class="headerlink" href="#features_24" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-162] - Add coordinator of query to error object</li>
+</ul>
+<h3 id="bug-fixes_37">Bug Fixes<a class="headerlink" href="#bug-fixes_37" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-154] - Local datacenter could not be determined</li>
+<li>[NODEJS-165] - Driver 2.2 fails to connect under windows server for cassandra 2.1</li>
+</ul>
+<h2 id="220">2.2.0<a class="headerlink" href="#220" title="Permanent link">&para;</a></h2>
+<p>2015-08-10</p>
+<h3 id="notable-changes_5">Notable Changes<a class="headerlink" href="#notable-changes_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Client</strong>: All requests use <code>readTimeout</code> that can be configured in the <code>socketOptions</code>, enabled by default to
+12secs</li>
+<li><strong>Client</strong>: Now exposes topology and node status change events: <code>hostAdd</code>, <code>hostRemove</code>, <code>hostUp</code> and <code>hostDown</code></li>
+</ul>
+<h3 id="features_25">Features<a class="headerlink" href="#features_25" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-140] - WhiteListPolicy</li>
+<li>[NODEJS-114] - Client-Configurable High Level Request Timeout</li>
+<li>[NODEJS-138] - Provide option to open all connections at startup</li>
+<li>[NODEJS-149] - Expose node status and topology changes</li>
+<li>[NODEJS-152] - Enable client read timeout by default</li>
+</ul>
+<h3 id="bug-fixes_38">Bug Fixes<a class="headerlink" href="#bug-fixes_38" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-111] - Connect should callback in error after shutdown</li>
+<li>[NODEJS-151] - 'All host(s) tried for query failed' error immediately after Cassandra node failure</li>
+<li>[NODEJS-156] - RequestHandler retry should not use a new query plan</li>
+<li>[NODEJS-157] - Control connection can fail and not be re-established if it errors on initOnConnection</li>
+</ul>
+<h2 id="220-rc1">2.2.0-rc1<a class="headerlink" href="#220-rc1" title="Permanent link">&para;</a></h2>
+<p>2015-06-18</p>
+<h3 id="notable-changes_6">Notable Changes<a class="headerlink" href="#notable-changes_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Added support for Cassandra 2.2 and native protocol v4</li>
+</ul>
+<h3 id="features_26">Features<a class="headerlink" href="#features_26" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-117] - Small int and byte types for C* 2.2</li>
+<li>[NODEJS-118] - Support new date and time types</li>
+<li>[NODEJS-121] - Distinguish between <code>NULL</code> and <code>UNSET</code> values in Prepared Statements</li>
+<li>[NODEJS-122] - Add support for client warnings</li>
+<li>[NODEJS-123] - Support Key-value payloads in native protocol v4</li>
+<li>[NODEJS-124] - Use PK columns from v4 prepared responses</li>
+<li>[NODEJS-125] - Support UDF and Aggregate Function Schema Meta</li>
+<li>[NODEJS-126] - Add client address to query trace</li>
+<li>[NODEJS-129] - Support server error in Startup response for C* 2.1</li>
+<li>[NODEJS-131] - Handle new C* 2.2 errors</li>
+</ul>
+<h3 id="bug-fixes_39">Bug Fixes<a class="headerlink" href="#bug-fixes_39" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[NODEJS-119] - Rare 'write after end' error encountered while reconnecting with lower protocol version on nodejs 0.10.x</li>
+<li>[NODEJS-120] - Connection 'object is not a function' at Connection.handleResult</li>
+<li>[NODEJS-127] - Integer.toBuffer() gives wrong representation for positive numbers with the msb on</li>
+<li>[NODEJS-128] - getPeersSchemaVersions uses system.local instead of system.peers</li>
+<li>[NODEJS-136] - LocalDate fails to parse dates less than -271821-04-20 and greater than 275760-09-13</li>
+<li>[NODEJS-137] - DriverInternalError - No active connection found</li>
+<li>[NODEJS-139] - Use retry policy defined in the query options</li>
+<li>[NODEJS-141] - Node schema change - keyspace metadata does not exist</li>
+<li>[NODEJS-146] - Unhandled 'error' event caused by RST on Socket on Connection Initialization causes app to terminate</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "navigation.path", "search.highlight", "search.share"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
