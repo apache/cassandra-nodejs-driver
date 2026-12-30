@@ -66,7 +66,7 @@ jobs:
       - run: deno run -A --unstable-detect-cjs npm:mocha@10.8.2 test/unit --recursive -R spec -t 5000
 
   unit-integration-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         NODE_VERSION: ["20", "22", "24"]
@@ -101,6 +101,15 @@ jobs:
 
           npx mocha test/unit test/integration/short --recursive --exit --reporter mocha-multi-reporters \
             --reporter-options configFile=config.json
+
+      - name: Upload CCM node logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: CCM Node Logs (Node.js ${{ matrix.NODE_VERSION }}, Cassandra ${{ matrix.SERVER_VERSION }})
+          path: ~/.ccm/**/node*/logs/**
+          if-no-files-found: warn
+          include-hidden-files: true
 
       - name: Upload Test Results
         if: (!cancelled())

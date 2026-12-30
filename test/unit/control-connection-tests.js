@@ -466,6 +466,173 @@ describe('ControlConnection', function () {
       cc.shutdown();
       cc.hosts.values().forEach(h => h.shutdown());
     });
+
+    context('when all hosts are DOWN', () => {
+      const endpoint = '::1:9042';
+      let cc;
+      let state;
+      let removedHosts;
+
+      beforeEach(async () => {
+        state = {};
+        removedHosts = [];
+
+        const lbp = new policies.loadBalancing.RoundRobinPolicy();
+        const testContext = getContext({ state, queryResults: { 'peers': [] } });
+
+        cc = newInstance({
+          contactPoints: [ '::1' ],
+          policies: {
+            loadBalancing: lbp,
+            // Use a long delay to prevent the host pool from reconnecting on its own during the test
+            reconnection: new policies.reconnection.ConstantReconnectionPolicy(60000)
+          },
+          pooling: helper.getPoolingOptions(1, 1)
+        }, testContext);
+
+        await cc.init();
+        lbp.init(null, cc.hosts, utils.noop);
+
+        // Set the distance, for the pool to have an expected size and the host to be marked as DOWN when it's empty
+        cc._profileManager.getDistance(cc.host);
+        cc.hosts.on('remove', h => removedHosts.push(h));
+      });
+
+      afterEach(() => {
+        cc.shutdown();
+        cc.hosts.values().concat(removedHosts).forEach(h => h.shutdown());
+      });
+
+      /** Closes the only open connection, causing the host to be DOWN, and waits for the reconnection. */
+      async function disconnectAndRecover() {
+        const previousConnection = cc.connection;
+        const host = cc.host;
+        let wasDown = false;
+        host.once('down', () => wasDown = true);
+
+        previousConnection.emit('socketClose');
+        await helper.delayAsync(50);
+
+        assert.isTrue(wasDown);
+        assert.ok(cc.connection);
+        assert.notStrictEqual(cc.connection, previousConnection);
+      }
+
+      it('should reuse the existing host and mark it as UP', async () => {
+        const host = cc.host;
+        const addedHosts = [];
+        cc.hosts.on('add', h => addedHosts.push(h));
+
+        await disconnectAndRecover();
+
+        // It reconnected using the contact points, not the host pool
+        assert.strictEqual(state.hostsTried.length, 0);
+        assert.deepStrictEqual(state.connectionAttempts, [ endpoint, endpoint ]);
+
+        assert.strictEqual(cc.host, host);
+        assert.strictEqual(cc.hosts.length, 1);
+        assert.strictEqual(cc.hosts.get(endpoint), host);
+        assert.lengthOf(addedHosts, 0);
+        assert.lengthOf(removedHosts, 0);
+
+        assert.isTrue(host.isUp());
+        assert.deepStrictEqual(host.pool.connections, [ cc.connection ]);
+      });
+
+      it('should re-prepare the queries before marking the reused host as UP', async () => {
+        const query = 'SELECT * FROM ks1.table1 WHERE id = ?';
+        const info = cc.metadata.getPreparedInfo(null, query);
+        info.queryId = utils.allocBufferFromString('id1');
+        info.query = query;
+        cc.metadata.setPreparedById(info);
+
+        const host = cc.host;
+        const prepared = [];
+        const createConnection = cc._createConnection;
+        cc._createConnection = contactPoint => {
+          const c = createConnection(contactPoint);
+          c.prepareOnceAsync = q => {
+            prepared.push({ query: q, isUp: host.isUp() });
+            return Promise.resolve();
+          };
+          return c;
+        };
+
+        await disconnectAndRecover();
+
+        assert.deepStrictEqual(prepared, [ { query, isUp: false } ]);
+        assert.isTrue(host.isUp());
+      });
+
+      it('should register the listeners once per reconnection', async () => {
+        const getListenerCount = () => ({
+          down: cc.host.listenerCount('down'),
+          ignore: cc.host.listenerCount('ignore'),
+          socketClose: cc.connection.listenerCount('socketClose'),
+          topology: cc.connection.listenerCount('nodeTopologyChange'),
+          status: cc.connection.listenerCount('nodeStatusChange'),
+          schema: cc.connection.listenerCount('nodeSchemaChange')
+        });
+
+        const initialCount = getListenerCount();
+        assert.strictEqual(initialCount.topology, 1);
+
+        for (let i = 0; i < 3; i++) {
+          await disconnectAndRecover();
+          assert.deepStrictEqual(getListenerCount(), initialCount);
+        }
+      });
+
+      it('should reconnect once per disconnection', async () => {
+        const newConnectionEvents = [];
+        cc.on('newConnection', (err, connection, host) => newConnectionEvents.push({ err, connection, host }));
+
+        for (let i = 1; i <= 3; i++) {
+          await disconnectAndRecover();
+
+          // One attempt for the initial connection plus one per disconnection
+          assert.lengthOf(state.connectionAttempts, i + 1);
+          assert.lengthOf(newConnectionEvents, i);
+
+          const event = newConnectionEvents[i - 1];
+          assert.isNull(event.err);
+          assert.strictEqual(event.connection, cc.connection);
+          assert.strictEqual(event.host, cc.host);
+        }
+      });
+    });
+  });
+
+  describe('#_setHealthListeners()', () => {
+    it('should remove the listeners from the previous call', () => {
+      const cc = newInstance({ contactPoints: [ '::1' ] }, getContext());
+      const hosts = [ new events.EventEmitter(), new events.EventEmitter() ];
+      const connections = [ getFakeConnection('::1:9042'), getFakeConnection('::2:9042') ];
+      let refreshCount = 0;
+      cc._refresh = () => {
+        refreshCount++;
+        return Promise.resolve();
+      };
+
+      cc._setHealthListeners(hosts[0], connections[0]);
+      cc._setHealthListeners(hosts[1], connections[1]);
+
+      // The previous host and connection are no longer tracked
+      assert.deepStrictEqual(hosts[0].eventNames(), []);
+      assert.deepStrictEqual(connections[0].eventNames(), []);
+      hosts[0].emit('down');
+      connections[0].emit('socketClose');
+      assert.strictEqual(refreshCount, 0);
+
+      // The current ones trigger a single refresh and are removed afterwards
+      hosts[1].emit('down');
+      connections[1].emit('socketClose');
+      assert.strictEqual(refreshCount, 1);
+      assert.deepStrictEqual(hosts[1].eventNames(), []);
+      assert.deepStrictEqual(connections[1].eventNames(), []);
+
+      cc.shutdown();
+    });
   });
 });
 
@@ -514,6 +681,7 @@ function getFakeConnection(endpoint, queryResults) {
       cb(null, result || defaultResult);
     }
   };
+  c.getInFlight = () => 0;
   c.close = cb => (cb ? cb() : null);
   c.closeAsync = () => Promise.resolve();
   c.send = util.promisify(c.sendStream);
