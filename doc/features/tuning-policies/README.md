@@ -40,6 +40,19 @@ By default, the driver uses an exponential reconnection policy. The driver inclu
 - `ConstantReconnectionPolicy`
 - `ExponentialReconnectionPolicy`
 
+### Reconnecting when all hosts are down
+
+The driver uses the reconnection policy both to reopen the connections to each host and to restore the control
+connection, the connection used to retrieve metadata and receive server events.
+
+When there isn't any host available to restore the control connection, the driver resolves the contact points again and
+tries to connect to them. If the address it connects to belongs to a host that the driver already knows, the existing
+`Host` instance is reused: `hostRemove` and `hostAdd` events are not emitted for it. The driver prepares the queries
+again on that host, unless `rePrepareOnUp` is set to `false`, and then marks it as up, emitting the `hostUp` event.
+
+This doesn't apply when connecting with a secure connect bundle (`cloud` option): in that case, the contact points are
+not resolved again and the driver keeps retrying with the known hosts.
+
 ## Retry policy
 
 A client may send requests to any node in a cluster whether or not it is a replica of the data being queried.
