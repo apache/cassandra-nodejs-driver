@@ -33,12 +33,25 @@ describe('Client @SERVER_API', function () {
     const table1 = keyspace + '.' + helper.getRandomName('tblA');
     const table2 = keyspace + '.' + helper.getRandomName('tblB');
     before(function (done) {
+      this.timeout(180000);
       const client = newInstance();
       utils.series([
         helper.ccmHelper.start(1),
-        helper.toTask(client.execute, client, helper.createKeyspaceCql(keyspace, 1)),
-        helper.toTask(client.execute, client, helper.createTableCql(table1)),
-        helper.toTask(client.execute, client, helper.createTableCql(table2))
+        helper.timeoutTask(
+          helper.toTask(client.execute, client, helper.createKeyspaceCql(keyspace, 1)),
+          30000,
+          'creating keyspace ' + keyspace
+        ),
+        helper.timeoutTask(
+          helper.toTask(client.execute, client, helper.createTableCql(table1)),
+          30000,
+          'creating table ' + table1
+        ),
+        helper.timeoutTask(
+          helper.toTask(client.execute, client, helper.createTableCql(table2)),
+          30000,
+          'creating table ' + table2
+        )
       ], done);
     });
     after(helper.ccmHelper.remove);

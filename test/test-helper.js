@@ -400,6 +400,23 @@ const helper = {
       setTimeout(callback, ms);
     });
   },
+  timeoutTask: function (task, timeoutMs, description) {
+    return function (callback) {
+      let completed = false;
+      const timeout = setTimeout(function () {
+        completed = true;
+        callback(new Error('Timed out after ' + timeoutMs + 'ms while ' + description));
+      }, timeoutMs);
+      task(function (err) {
+        if (completed) {
+          return;
+        }
+        completed = true;
+        clearTimeout(timeout);
+        callback(err);
+      });
+    };
+  },
 
   /**
    * Gets the Apache Cassandra version.
@@ -1389,6 +1406,7 @@ helper.ccm.removeIfAny = function (callback) {
 helper.ccm.waitForUp = function (callback) {
   let started = false;
   let retryCount = 0;
+  let lastLog = '';
   const self = helper.ccm;
   utils.whilst(function () {
     return !started && retryCount < 60;
@@ -1397,8 +1415,9 @@ helper.ccm.waitForUp = function (callback) {
       if (err) {
         return next(err);
       }
+      lastLog = info.stdout.join('');
       const regex = /Starting listening for CQL clients/mi;
-      started = regex.test(info.stdout.join(''));
+      started = regex.test(lastLog);
       retryCount++;
       if (!started) {
         //wait 1 sec between retries
@@ -1406,7 +1425,16 @@ helper.ccm.waitForUp = function (callback) {
       }
       return next();
     });
-  }, callback);
+  }, function (err) {
+    if (err || started) {
+      return callback(err);
+    }
+    const logTail = lastLog.split(/\r?\n/).slice(-80).join('\n');
+    callback(new Error(
+      'CCM node1 did not report that it was listening for CQL clients after 60 seconds.\n' +
+      'Last node1 log output:\n' + logTail
+    ));
+  });
 };
 
 /**

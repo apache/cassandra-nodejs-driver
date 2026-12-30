@@ -13,7 +13,7 @@ permissions:
 jobs:
   integration-tests:
     name: Integration (${{ matrix.RUNTIME }}, Cassandra ${{ matrix.SERVER_VERSION }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         RUNTIME: ["bun", "deno"]
